@@ -1,0 +1,40 @@
+# dependencies
+node_modules/
+**/node_modules/
+
+# next.js
+.next/
+**/.next/
+out/
+**/out/
+build/
+**/build/
+
+# production
+dist/
+
+# env files
+.env
+.env*.local
+**/.env
+backend/.env
+
+# logs
+*.log
+npm-debug.log*
+logs/
+
+# misc
+.DS_Store
+**/.DS_Store
+*.pem
+.vercel
+**/.vercel
+
+# editor
+.vscode/
+.idea/
+
+# uploads
+uploads/
+**/uploads/
