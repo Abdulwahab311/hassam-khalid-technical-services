@@ -153,6 +153,14 @@ export default function Hero() {
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0b3d91]/60 to-transparent" />
+              <motion.div
+                animate={{ y: [0, -8, 0] }}
+                transition={{ duration: 3, repeat: Infinity }}
+                className="absolute top-3 right-3 z-10 bg-white/95 backdrop-blur rounded-2xl px-4 py-2 shadow-xl text-center"
+              >
+                <div className="text-2xl font-extrabold text-[#0b3d91] leading-none">100+</div>
+                <div className="text-[10px] font-semibold text-gray-600 mt-0.5">Projects Successful</div>
+              </motion.div>
               <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
                 <div className="text-xs uppercase tracking-wider text-gray-200 mb-1">Featured Capability</div>
                 <div className="text-2xl font-bold">HVAC &amp; Chilled Water Systems</div>

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { CheckCircle2, ArrowRight } from "lucide-react";
 import { services, whatsappLink } from "@/data/site";
@@ -25,6 +26,7 @@ export default function Services() {
           </h2>
           <p className="text-gray-600 max-w-3xl mx-auto">
             End-to-end services for commercial, residential and industrial projects — from HVAC and chilled water systems to civil, fit-out and finishing works.
+            <span className="block text-sm text-[#0b3d91] font-medium mt-2">Tap any service to open its full page with more photos &amp; details.</span>
           </p>
         </motion.div>
 
@@ -36,42 +38,41 @@ export default function Services() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.1 }}
               transition={{ duration: 0.5, delay: (i % 3) * 0.1 }}
-              className="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500"
             >
-              <div className="relative h-52 overflow-hidden">
-                <img
-                  src={s.image}
-                  alt={s.title}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0b3d91]/85 via-[#0b3d91]/20 to-transparent" />
-                <div className="absolute bottom-0 left-0 right-0 p-5">
-                  <h3 className="text-white font-bold text-lg drop-shadow-lg">{s.title}</h3>
+              <Link
+                href={`/services/${s.id}`}
+                className="group block h-full bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 focus:outline-none focus:ring-2 focus:ring-[#0b3d91]/40"
+              >
+                <div className="relative h-52 overflow-hidden">
+                  <img
+                    src={s.image}
+                    alt={s.title}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0b3d91]/85 via-[#0b3d91]/20 to-transparent" />
+                  <div className="absolute bottom-0 left-0 right-0 p-5">
+                    <h3 className="text-white font-bold text-lg drop-shadow-lg">{s.title}</h3>
+                  </div>
+                  <div className="absolute top-3 right-3 bg-white/95 backdrop-blur rounded-full w-9 h-9 flex items-center justify-center font-bold text-[#0b3d91] text-sm shadow-md">
+                    {String(i + 1).padStart(2, "0")}
+                  </div>
                 </div>
-                <div className="absolute top-3 right-3 bg-white/95 backdrop-blur rounded-full w-9 h-9 flex items-center justify-center font-bold text-[#0b3d91] text-sm shadow-md">
-                  {String(i + 1).padStart(2, "0")}
-                </div>
-              </div>
 
-              <div className="p-5">
-                <p className="text-sm text-gray-600 mb-4">{s.short}</p>
-                <ul className="space-y-2 mb-5">
-                  {s.points.slice(0, 3).map((p, idx) => (
-                    <li key={idx} className="flex items-start gap-2 text-xs text-gray-700">
-                      <CheckCircle2 size={14} className="text-green-600 mt-0.5 flex-shrink-0" />
-                      <span>{p}</span>
-                    </li>
-                  ))}
-                </ul>
-                <a
-                  href={whatsappLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-sm font-semibold text-[#0b3d91] hover:text-[#e63946] transition-colors"
-                >
-                  Request a Quote <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-                </a>
-              </div>
+                <div className="p-5">
+                  <p className="text-sm text-gray-600 mb-4">{s.short}</p>
+                  <ul className="space-y-2 mb-5">
+                    {s.points.slice(0, 3).map((p, idx) => (
+                      <li key={idx} className="flex items-start gap-2 text-xs text-gray-700">
+                        <CheckCircle2 size={14} className="text-green-600 mt-0.5 flex-shrink-0" />
+                        <span>{p}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <span className="inline-flex items-center gap-1 text-sm font-semibold text-[#0b3d91] group-hover:text-[#e63946] transition-colors">
+                    View Details <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                  </span>
+                </div>
+              </Link>
             </motion.div>
           ))}
         </div>

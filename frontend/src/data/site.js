@@ -295,6 +295,32 @@ export const services = [
       "Weatherproofing & relocation",
     ],
   },
+  {
+    id: "tank-cleaning",
+    title: "Underground Tank Cleaning",
+    short: "Water, chemical & fuel tank cleaning and de-sludging.",
+    image: "/images/pump-water.jpeg",
+    points: [
+      "Underground & overhead water tank cleaning",
+      "Chemical storage tank cleaning & neutralizing",
+      "Fuel / diesel tank de-sludging & degassing",
+      "High-pressure jetting & vacuum waste removal",
+      "Disinfection, sterilization & water quality testing",
+    ],
+  },
+  {
+    id: "road-asphalt-parking",
+    title: "Road Base, Asphalt & Parking Works",
+    short: "Road base, asphalt paving, parking marking & wheel stoppers.",
+    image: "/images/foundation2.jpeg",
+    points: [
+      "Sub-grade preparation & compacted road base",
+      "Asphalt paving, patching & resurfacing",
+      "Parking layout, line marking & signage painting",
+      "Concrete wheel stoppers supply & installation",
+      "Kerbstones, speed bumps & interlock paving",
+    ],
+  },
 ];
 
 export const whyUs = [

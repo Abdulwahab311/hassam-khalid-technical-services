@@ -12,6 +12,7 @@ const links = [
   { href: "#clients", label: "Clients" },
   { href: "#why-us", label: "Why Us" },
   { href: "#coverage", label: "Coverage" },
+  { href: "#reviews", label: "Reviews" },
   { href: "#contact", label: "Contact" },
 ];
 
